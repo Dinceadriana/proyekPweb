@@ -1,0 +1,196 @@
+/* Reset dan dasar */
+* {
+  margin: 0; padding: 0; box-sizing: border-box;
+}
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  background: linear-gradient(135deg, #1e3c72, #2a5298);
+  color: #f0f0f0;
+  scroll-behavior: smooth;
+}
+a {
+  color: #ffe600;
+
+}
+a:hover {
+  text-decoration: underline;
+}
+
+/* Container */
+.container {
+  max-width: 900px;
+  padding: 20px;
+  margin: 0 auto
+}
+
+/* Hero Section */
+#hero {
+  height: 100vh;
+  background: url(https://images.pexels.com/photos/18080802/pexels-photo-18080802.jpeg) no-repeat center center/cover;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+}
+#hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(30, 60, 114, 0.6);
+  z-index: 1;
+}
+#hero > * {
+  position: relative;
+  z-index: 2;
+}
+#hero h1 {
+  font-size: 4rem;
+  margin-bottom: 0.5rem;
+  font-family: 'Lucida Handwriting', cursive;
+  text-shadow: 0 0 10px #ffe600;
+  animation: wave 2s infinite linear;
+}
+#hero p {
+  font-size: 1.5rem;
+  margin-bottom: 2rem;
+  max-width: 600px;
+  animation: wave 4s infinite ease-in-out;
+}
+#hero .btn {
+  background: #ffe600;
+  color: #1e3c72;
+  border: none;
+  padding: 1rem 2.5rem;
+  font-weight: bold;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  box-shadow: 0 0 20px #ffe600;
+}
+#hero .btn:hover {
+  background: #fff;
+  box-shadow: 0 0 30px #fff;
+}
+
+/* Animasi wave (bergeroun Papua terinspirasi oleh gelombang) */
+@keyframes wave {
+  0% { transform: translateX(0) rotate(0deg); }
+  25% { transform: translateX(5px) rotate(3deg); }
+  50% { transform: translateX(0) rotate(0deg); }
+  75% { transform: translateX(-5px) rotate(-3deg); }
+  100% { transform: translateX(0) rotate(0deg); }
+}
+
+/* About Section */
+#about {
+  background: rgba(255, 230, 70, 0.15);
+  margin-top: -80px;
+  margin-bottom: 40px;
+  padding: 40px 20px;
+  box-shadow: 0 8px 20px rgba(255, 230, 70, 0.4);
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  border-radius: 15px;
+  animation: fadeInUp 1s ease forwards;
+}
+#about img {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 5px solid #ffe600;
+  box-shadow: 0 0 15px #ffe600;
+}
+#about .about-text {
+  max-width: 600px;
+  color: #222;
+  font-weight: 600;
+}
+#about .about-text h2 {
+  margin-bottom: 15px;
+  color: #ffe600;
+  font-family: 'Lucida Handwriting', cursive;
+}
+#about .about-text p {
+  color: #222;
+  font-weight: 400;
+}
+#about .social {
+  margin-top: 20px;
+}
+#about .social a {
+  margin-right: 20px;
+  font-weight: bold;
+  color: #ffe600;
+  border: 2px solid #ffe600;
+  padding: 8px 15px;
+  border-radius: 25px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+#about .social a:hover {
+  background-color: #ffe600;
+  color: #1e3c72;
+}
+
+/* Projects Section */
+#projects {
+  padding-bottom: 40px;
+  animation: fadeInUp 1.3s ease forwards;
+}
+#projects h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #ffe600;
+  font-family: 'Lucida Handwriting', cursive;
+}
+.project-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+}
+.project-item {
+  background: rgba(255, 255, 255, 0.15);
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(255, 230, 70, 0.3);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  cursor: pointer;
+  color: #222;
+}
+.project-item:hover {
+  transform: scale(1.05);
+  box-shadow: 0 15px 35px rgba(255, 230, 70, 0.7);
+}
+.project-item h3 {
+  margin-bottom: 12px;
+  color: #ffe600;
+}
+.project-item p {
+  color: #222;
+  font-size: 0.95rem;
+}
+
+/* Animasi fadeInUp */
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 15px;
+  background: #111a2c;
+  color: #555;
+  font-size: 0.9rem;
+}
